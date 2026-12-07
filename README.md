@@ -3,7 +3,7 @@
 Pick a Reel you like, add your own videos and photos, and get the same style of edit with your
 footage. No editing skills needed.
 
-> **Status:** in development. The source code is private; this page describes the project.
+> **Status:** in development. The main source code is private; one part is published here as a [code sample](#code-sample).
 
 ## The problem
 
@@ -40,3 +40,22 @@ flowchart LR
 ## Built with
 
 Python, FastAPI, TypeScript, Remotion, FFmpeg, OpenTimelineIO, Kotlin and Jetpack Compose.
+
+## Code sample
+
+[`media/`](media/) is a trimmed extract from CopyCut that handles video files nobody has checked yet.
+
+- **Checks before decoding:** size, container, codec, duration and resolution, with limits kept in
+  [a config file](media/src/copycut_media/media_limits.toml).
+- **Phone footage:** reports rotated clips at their upright size.
+- **HDR to SDR:** converts HLG and PQ using only filters found in any FFmpeg build. The test runs
+  real FFmpeg, because a mocked version once hid a filter chain that garbled every HDR clip.
+
+It needs Python 3.12 and FFmpeg (built with libx264 and libx265).
+
+```bash
+cd media
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'
+pytest
+```

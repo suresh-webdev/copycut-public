@@ -1,0 +1,20 @@
+# Limits for untrusted uploaded media. Checked by ffprobe BEFORE any decode.
+# Keep these tight; raise only with a recorded reason.
+
+# Per-file size cap. A 60 s 4K phone clip at ~100 Mbps is ~750 MB; so 1 GB leaves headroom.
+max_size_mb = 1024
+
+# Longest single source file accepted for analysis (10 min). Short-form video is far shorter.
+max_duration_s = 600
+
+# Largest width/height. 4096 covers 4K DCI; reject 8K for now (decode cost, upscale rules).
+max_dimension_px = 4096
+
+# ffprobe format_name tokens. mov,mp4,m4a,3gp share one demuxer name list.
+allowed_containers = ["mov", "mp4", "m4a", "3gp", "matroska", "webm", "image2", "png_pipe", "jpeg_pipe", "heif", "mp3", "wav", "aac"]
+
+allowed_video_codecs = ["h264", "hevc", "vp9", "av1", "prores", "mjpeg", "png", "hevc_image"]
+allowed_audio_codecs = ["aac", "mp3", "opus", "pcm_s16le", "pcm_s24le", "alac", "flac"]
+
+# Video-codec names that indicate a still image rather than a video stream.
+image_codecs = ["mjpeg", "png", "hevc_image"]
